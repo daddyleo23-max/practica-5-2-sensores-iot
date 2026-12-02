@@ -2,7 +2,7 @@
 
 ## Ejecutado en desarrollo — 2 de diciembre de 2026
 
-- 34 pruebas Node: PASS. Incluyen 6 casos WSS, 7 REST y 21 casos de sensores/control/permisos/inicio.
+- 35 pruebas Node: PASS. Incluyen 6 casos WSS, 7 REST y 22 casos de sensores/control/permisos/inicio.
 - Interfaz servida por localhost y abierta en navegador: estado LOCAL, sensores apagados, sin cuenta y sin reserva.
 - Simulador activado: muestra lecturas cero, habilita calibración y mantiene AWS bloqueado.
 - Neutral simulado calibrado; beta −20° produce ADELANTE local y se registra sin envío REST de movimiento.
