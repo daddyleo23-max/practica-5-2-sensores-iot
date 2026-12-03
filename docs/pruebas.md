@@ -25,15 +25,3 @@ Giro de cabina no aplica a este vehículo. La aceleración sin gravedad puede fa
 ## Cómo probar sin confundir eventos
 
 Abrir aplicación y un cliente externo independiente. Autenticar cada sesión, seleccionar unidad 25. Sólo la aplicación emisora reserva. Mostrar estado inicial y registrar comando, ID, código y hora cuando estén presentes. Verificar cada gesto y posterior DETENER de sacudidas. Un HTTP aceptado y un WSS recibido no acreditan movimiento del dispositivo.
-
-## Revisión de precisión — pendiente de validación física
-
-- 46 pruebas automáticas PASS: incluye trayectorias arriba/abajo con reposo, frenado más suave, 30/60/120 Hz, ruido, picos aislados, retorno oscilante, repetición tras reposo y datos inválidos.
-- Filtro angular dependiente del tiempo y corrección de histéresis al invertir dirección: una dirección opuesta debe superar el umbral de entrada completo.
-- Nuevo entrenamiento local con señal gráfica y razones de rechazo; no atribuye ejecución física.
-- El usuario confirmó previamente las inclinaciones y reportó sacudidas difíciles o ambiguas; ese reporte motivó estos cambios. No se presenta como aprobación de esta revisión.
-- Pendiente: en el S21 FE realizar 10 intentos de subir y 10 de bajar desde reposo, anotar correctos, omitidos y sentidos incorrectos; probar al menos 30 s de movimientos cotidianos sin gestos intencionales. Ajustar a partir de esos resultados, sin afirmar precisión perfecta. Repetir REST/WSS posteriormente.
-
-## Modo alternativo experimental
-
-53 pruebas automáticas PASS. Casos nuevos: identificación de ambos lados sin depender del ángulo de pantalla; conducción vertical; exclusión de teléfono boca arriba y transición; calibración con temblor y valor atípico; sacudida de claxon con bloqueo; pico aislado y datos null. En navegador: simulador horizontal izquierda mostró LOCAL SUBIR_HORQUILLA y derecha LOCAL BAJAR_HORQUILLA. Sin login, reserva ni envío remoto. Pendiente: probar esta asignación y la nueva calibración con el S21 FE físico.
