@@ -1,4 +1,4 @@
-import {validOrientation} from './orientation-engine.js';
+import {validOrientation} from './orientation-engine.js?v=restore-r1';
 export class SensorManager{
  constructor({onOrientation=()=>{},onMotion=()=>{},onFault=()=>{}}={}){Object.assign(this,{onOrientation,onMotion,onFault});this.active=false;this.epoch=0;this.orientation=null;this.motion=null;this.onO=e=>{const s={alpha:e.alpha,beta:e.beta,gamma:e.gamma,time:performance.now()};this.orientation=validOrientation(s)?s:null;this.onOrientation(this.orientation);};this.onM=e=>{const vector=v=>v&&['x','y','z'].every(k=>typeof v[k]==='number'&&Number.isFinite(v[k]))?{x:v.x,y:v.y,z:v.z}:null;this.motion={acceleration:vector(e.acceleration),gravity:vector(e.accelerationIncludingGravity),rotation:e.rotationRate,time:performance.now()};this.onMotion(this.motion);};}
  async start(){

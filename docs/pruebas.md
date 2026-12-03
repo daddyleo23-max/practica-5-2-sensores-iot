@@ -25,3 +25,7 @@ Giro de cabina no aplica a este vehículo. La aceleración sin gravedad puede fa
 ## Cómo probar sin confundir eventos
 
 Abrir aplicación y un cliente externo independiente. Autenticar cada sesión, seleccionar unidad 25. Sólo la aplicación emisora reserva. Mostrar estado inicial y registrar comando, ID, código y hora cuando estén presentes. Verificar cada gesto y posterior DETENER de sacudidas. Un HTTP aceptado y un WSS recibido no acreditan movimiento del dispositivo.
+
+## Reparación de activación tras restauración (R1)
+
+36 pruebas PASS. Se probó activar con APIs presentes, recibir primero orientación y movimiento completamente null, y después muestras válidas: sin excepción, calibración bloqueada hasta recibir datos y luego habilitada. HTML/CSS/imports incluyen la misma versión para evitar mezclar recursos de la restauración con los del modo alternativo almacenados por el navegador. Validación en el S21 FE del usuario pendiente; se conserva la lógica original de gestos.

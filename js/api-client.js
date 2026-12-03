@@ -1,4 +1,4 @@
-import {config} from './config.js';
+import {config} from './config.js?v=restore-r1';
 export class API{
  constructor(onHTTP=()=>{}){this.token='';this.unit=null;this.commands=[];this.onHTTP=onHTTP;}
  async request(path,{method='GET',body,auth=true}={}){
