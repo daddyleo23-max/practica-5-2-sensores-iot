@@ -13,7 +13,7 @@ Sin compilación. `npm start` sirve en http://127.0.0.1:8082 para escritorio. Pa
 
 1. Abrir el sitio directamente en Chrome (no en el navegador incrustado de la app Google). Brave queda pendiente de comparación.
 2. Pulsar **Activar sensores**; aceptar permiso si aparece. Comprobar alpha/beta/gamma y aceleración XYZ. Los valores ausentes se muestran como `—`, nunca se convierten en cero.
-3. Sostener vertical, parte superior hacia arriba, cómodo y quieto. Pulsar **Calibrar neutral** y esperar 20 muestras estables (variación máxima 3°).
+3. Sostener vertical, parte superior hacia arriba, cómodo y quieto. Pulsar **Calibrar neutral** y esperar al menos 20 muestras estables durante 0.75 s (variación máxima 3°).
 4. Probar sentidos en LOCAL. Invertir avance o giro si el teléfono real lo requiere y recalibrar.
 5. Inclinar hacia delante/atrás o lateralmente por separado. Las rotaciones relativas mayores de 15° solicitan detener: **cabina giratoria no aplica al montacargas**.
 6. Sacudir suavemente arriba/abajo sólo si hay aceleración lineal válida. Se reconoce la primera fase y su frenado contrario. Evitar golpes o movimientos amplios; mantener agarre firme.
@@ -50,9 +50,9 @@ Separación SRP; motores ampliables OCP; controlador depende de adaptadores inye
 
 ## Geometría y adaptación
 
-`alpha` grados Z, `beta` grados X y `gamma` grados Y. Diferencia circular `((a-b+180) mod 360)-180`. Filtro exponencial circular peso 0.3. Uso vertical obligatorio: una orientación de pantalla distinta de 0° bloquea el control y exige recalibrar. Sin prometer bloqueo del sistema operativo.
+`alpha` grados Z, `beta` grados X y `gamma` grados Y. Diferencia circular `((a-b+180) mod 360)-180`. Filtro exponencial circular dependiente del tiempo, constante de 50 ms (respuesta equivalente a distintas frecuencias de muestreo). Uso vertical obligatorio: una orientación de pantalla distinta de 0° bloquea el control y exige recalibrar. Sin prometer bloqueo del sistema operativo.
 
-Para aceleración lineal `(x,y,z)`, la componente vertical mundial según rotación Z-X-Y es `-cos(beta)*sin(gamma)*x + sin(beta)*y + cos(beta)*cos(gamma)*z`. Requiere orientación válida y reciente. Se muestra por separado aceleración con gravedad y velocidad angular (°/s). **Si acceleration es null no se estima gravedad sin validación física: sacudidas deshabilitadas.**
+Para aceleración lineal `(x,y,z)`, la componente vertical mundial según rotación Z-X-Y es `-cos(beta)*sin(gamma)*x + sin(beta)*y + cos(beta)*cos(gamma)*z`. Requiere orientación válida y reciente. Se muestra por separado aceleración con gravedad y velocidad angular (°/s). **Si acceleration es null no se estima gravedad sin validación física: sacudidas deshabilitadas. Para proyectar sacudidas se exige orientación con una antigüedad máxima de 120 ms.**
 
 | Entrada | Comando real esperado | Umbral inicial |
 |---|---|---|
@@ -87,3 +87,13 @@ Añadir un selector exclusivo joystick / visión / sensores en CONTROL. Al cambi
 - https://www.w3.org/TR/orientation-event/
 
 León Hernández Iran Pascual · Implementación de soluciones IoT · 2026.
+
+## Sacudidas: diagnóstico y ajuste revisado
+
+La asignación permanece: impulso inicial hacia el techo = SUBIR_HORQUILLA; hacia el suelo = BAJAR_HORQUILLA. No se trata de inclinar ni de agitar varias veces. Desde la postura neutral, esperar quieto a que el panel diga **Listo**, desplazar todo el teléfono unos centímetros en una dirección y terminar quieto. Mantener la pantalla hacia uno mismo; no volver inmediatamente con otro tirón.
+
+Usar primero **Practicar SUBIR · local** y **Practicar BAJAR · local**. Se muestran señal filtrada, umbral, primera fase, frenado, pico, tiempo y rechazo. Esos botones fuerzan modo local y no fuerzan el resultado reconocido. Una discrepancia se señala, no se corrige silenciosamente. La curva y los registros permanecen en el navegador; sólo se envían comandos a AWS.
+
+Se conservan 5 m/s², ventana 100–300 ms, bloqueo 800 ms y pulso 500 ms. Cambios de reconocimiento: reposo neutral previo 350 ms con aceleración filtrada menor a 1.2 m/s²; filtro temporal de aceleración 20 ms; frenado opuesto al 45% del umbral confirmado durante 20 ms; área mínima del impulso 0.12 m/s; pausa máxima entre muestras 120 ms. Después del bloqueo se exige reposo nuevo. Un pico aislado, el frenado y el retorno no deben generar dos comandos.
+
+El umbral es ajustable entre 3 y 9 m/s²; cambiarlo pasa a local. Empezar en 5 y evaluar falsos positivos antes de bajar sensibilidad. La precisión de esta revisión todavía debe medirse en el S21 FE: versión del navegador, frecuencia, postura y forma del gesto pueden variar. No hay un porcentaje de precisión demostrado.
