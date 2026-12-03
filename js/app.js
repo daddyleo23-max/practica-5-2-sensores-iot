@@ -89,6 +89,7 @@ for(const [id,expected] of [['train-up','SUBIR_HORQUILLA'],['train-down','BAJAR_
 $('shake-threshold').onchange=()=>{const n=Number($('shake-threshold').value);if(!Number.isFinite(n)||n<3||n>9)$('shake-threshold').value=5;controller.local();shake=initialShake();shakeResult={kind:'none'};localPulseUntil=0;notice('Umbral actualizado. Comprueba intentos y falsas detecciones en modo local.');};
 function syncProfile(){
  const alt=alternative();
+ text('intro-instructions',alt?'Inclina para conducir. Ponlo de lado para la horquilla. Sacude para claxon.':'Inclina para conducir. Sacude para elevar. Prueba sin conectar el vehículo.');
  text('profile-note',alt?'Modo alternativo: postura horizontal para horquilla; sacudida para claxon. Cambia la asignación del documento.':'Modo práctica: sacudida vertical para subir/bajar horquilla, como indica el documento.');
  text('shake-title',alt?'Sacudida de claxon':'Sacudida de horquilla');
  text('shake-instructions',alt?'Una sacudida corta activa el claxon. Para la horquilla, pon el teléfono de lado con la pantalla mirando hacia ti: parte superior a izquierda = SUBIR; a derecha = BAJAR. Vuelve a vertical para detener.':'Desde neutral, desplaza el teléfono hacia el techo para SUBIR o hacia el suelo para BAJAR y termina quieto.');
