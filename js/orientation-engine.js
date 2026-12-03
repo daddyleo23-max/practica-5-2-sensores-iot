@@ -6,7 +6,8 @@ export function smooth(sample,previous,weight){if(!previous)return {...sample};i
 export function calibrate(samples){
  if(samples.length<15||samples.some(s=>!validOrientation(s)))throw new Error('Mantén el teléfono estable para calibrar.');
  const ref=samples[0],mean={time:samples.at(-1).time};
- for(const k of ['alpha','beta','gamma']){const differences=samples.map(s=>circular(s[k]-ref[k]));if(Math.max(...differences)-Math.min(...differences)>3)throw new Error('El teléfono se movió durante la calibración; inténtalo de nuevo.');mean[k]=ref[k]+differences.reduce((a,b)=>a+b,0)/samples.length;}
+ // Mediana circular y percentiles: tolera temblor y una lectura atípica aislada.
+ for(const k of ['alpha','beta','gamma']){const values=samples.map(s=>circular(s[k]-ref[k])).sort((a,b)=>a-b);const lo=values[Math.floor((values.length-1)*.1)],hi=values[Math.floor((values.length-1)*.9)];if(hi-lo>10)throw new Error('Hubo un cambio grande de postura. Mantén una postura cómoda y vuelve a calibrar.');const mid=Math.floor(values.length/2);mean[k]=ref[k]+(values.length%2?values[mid]:(values[mid-1]+values[mid])/2);}
  mean.alpha=(mean.alpha+360)%360;return mean;
 }
 export function interpret(sample,neutral,{now=sample?.time,screenAngle=0,previous=null,invertForward=false,invertTurn=false,...settings}={}){

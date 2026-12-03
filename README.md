@@ -97,3 +97,18 @@ Usar primero **Practicar SUBIR · local** y **Practicar BAJAR · local**. Se mue
 Se conservan 5 m/s², ventana 100–300 ms, bloqueo 800 ms y pulso 500 ms. Cambios de reconocimiento: reposo neutral previo 350 ms con aceleración filtrada menor a 1.2 m/s²; filtro temporal de aceleración 20 ms; frenado opuesto al 45% del umbral confirmado durante 20 ms; área mínima del impulso 0.12 m/s; pausa máxima entre muestras 120 ms. Después del bloqueo se exige reposo nuevo. Un pico aislado, el frenado y el retorno no deben generar dos comandos.
 
 El umbral es ajustable entre 3 y 9 m/s²; cambiarlo pasa a local. Empezar en 5 y evaluar falsos positivos antes de bajar sensibilidad. La precisión de esta revisión todavía debe medirse en el S21 FE: versión del navegador, frecuencia, postura y forma del gesto pueden variar. No hay un porcentaje de precisión demostrado.
+
+## Modo alternativo experimental (seleccionado inicialmente)
+
+Solicitado por el usuario para probar una interacción diferente. **Cambia la asignación literal de la práctica**; el selector permite regresar a "Práctica" (sacudida vertical para horquilla).
+
+- Vertical: conserva avance/retroceso y giros por inclinación respecto a la calibración.
+- Horizontal, pantalla mirando al usuario y parte superior hacia la izquierda: SUBIR_HORQUILLA.
+- Horizontal, parte superior hacia la derecha: BAJAR_HORQUILLA.
+- Regresar a vertical neutral o soltar habilitación: DETENER. Se conserva estabilidad 250 ms y sólo una función activa.
+- Sacudida corta, en cualquier dirección: SONIDO (claxon corto), bloqueo 1 s y reposo previo para repetir; no usa dirección arriba/abajo.
+- VELOCIDAD permanece como botón del catálogo autorizado.
+
+La postura se obtiene de la dirección vertical proyectada sobre los ejes físicos, no del evento de autorrotación de pantalla; funciona con el giro automático bloqueado. Ponerlo de lado no borra la calibración. En control remoto hay que iniciar la habilitación desde vertical neutral y mantenerla al girar; si el navegador cancela el toque al rotar, se detiene y se debe volver a neutral y habilitar nuevamente. No se reanuda automáticamente.
+
+Calibración revisada: 0.5 s y mínimo 20 muestras; mediana circular y rango percentil 10–90 de hasta 10°, para tolerar temblor y lecturas aisladas. Movimientos grandes siguen rechazándose. Pruebas sintéticas y simulación de ambos lados verificadas; validación real de este modo en S21 FE y REST/WSS pendiente.

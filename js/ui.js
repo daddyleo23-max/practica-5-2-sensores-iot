@@ -11,7 +11,7 @@ export function render(sample,motion,delta){
  text('relative',delta?`Frente ${number(delta.beta)}° · lateral ${number(delta.gamma)}°`:'Sin calibrar');
  text('heading',delta?number(delta.alpha)+'°':'—');
  $('compass-needle').style.transform=`rotate(${delta?.alpha||0}deg)`;
- $('phone').style.transform=`perspective(700px) rotateX(${-Math.max(-45,Math.min(45,delta?.beta||0))}deg) rotateY(${Math.max(-45,Math.min(45,delta?.gamma||0))}deg)`;
+ $('phone').style.transform=`perspective(700px) rotateZ(${delta?.roll||0}deg) rotateX(${-Math.max(-45,Math.min(45,delta?.sideways?0:delta?.beta||0))}deg) rotateY(${Math.max(-45,Math.min(45,delta?.sideways?0:delta?.gamma||0))}deg)`;
 }
 
 export function drawShake(points,threshold){
