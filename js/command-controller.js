@@ -1,4 +1,4 @@
-import {config} from './config.js?v=restore-r1';
+import {config} from './config.js?v=restore-r2';
 export class CommandController{
  constructor({send,stop,onState=()=>{},onError=()=>{},onLocal=()=>{}}){Object.assign(this,{send,stop,onState,onError,onLocal});this.state='DESARMADO';this.epoch=0;this.busy=false;this.active=null;this.candidate=null;this.held=false;this.mode='LOCAL';this.lastLocal=null;this.timer=null;this.pulsing=false;this.stopping=false;}
  setState(s){this.state=s;this.onState(s);}

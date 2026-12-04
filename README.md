@@ -87,3 +87,7 @@ Añadir un selector exclusivo joystick / visión / sensores en CONTROL. Al cambi
 - https://www.w3.org/TR/orientation-event/
 
 León Hernández Iran Pascual · Implementación de soluciones IoT · 2026.
+
+## Registro por cambios (R2)
+
+El filtrado temporal sigue exigiendo 250 ms para una dirección nueva. Mantener el mismo gesto no repite la orden. Neutral solicita detener; soltar habilitación y los fallos desarman inmediatamente. Las rutas de parada comparten una solicitud pendiente y recuerdan STOP confirmado hasta el próximo intento de movimiento. Una respuesta tardía de movimiento invalida esa confirmación para reforzar la parada; errores de STOP permiten reintento. El evento idéntico con fecha recibido por monitoreo y control WSS no se duplica en bitácora. Se conservan por separado solicitud, aceptación HTTP y evento WSS; la auditoría del servidor no se modifica.

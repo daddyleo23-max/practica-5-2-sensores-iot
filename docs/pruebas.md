@@ -29,3 +29,7 @@ Abrir aplicación y un cliente externo independiente. Autenticar cada sesión, s
 ## Reparación de activación tras restauración (R1)
 
 36 pruebas PASS. Se probó activar con APIs presentes, recibir primero orientación y movimiento completamente null, y después muestras válidas: sin excepción, calibración bloqueada hasta recibir datos y luego habilitada. HTML/CSS/imports incluyen la misma versión para evitar mezclar recursos de la restauración con los del modo alternativo almacenados por el navegador. Validación en el S21 FE del usuario pendiente; se conserva la lógica original de gestos.
+
+## Control por transiciones y paradas sin duplicados (R2)
+
+42 pruebas PASS. Se reúnen STOP concurrentes para la misma sesión/unidad/reserva; una parada confirmada no se repite hasta otro intento de movimiento. Un intento de movimiento invalida esa confirmación tanto al iniciar como al finalizar (también si falla), de modo que una respuesta tardía vuelve a exigir STOP. Una parada fallida no se considera confirmada y puede reintentarse. Eventos de movimiento idénticos recibidos por ambos canales WSS se muestran una vez únicamente si incluyen marca de tiempo; eventos nuevos y sin tiempo no se ocultan. No se añadió espera al STOP por soltar, perder datos, fallar o pulsar emergencia. No se modificó Visión 5.1 ni CONTROL 4.3.
