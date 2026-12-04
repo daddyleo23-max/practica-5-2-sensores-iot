@@ -33,3 +33,7 @@ Abrir aplicación y un cliente externo independiente. Autenticar cada sesión, s
 ## Control por transiciones y paradas sin duplicados (R2)
 
 42 pruebas PASS. Se reúnen STOP concurrentes para la misma sesión/unidad/reserva; una parada confirmada no se repite hasta otro intento de movimiento. Un intento de movimiento invalida esa confirmación tanto al iniciar como al finalizar (también si falla), de modo que una respuesta tardía vuelve a exigir STOP. Una parada fallida no se considera confirmada y puede reintentarse. Eventos de movimiento idénticos recibidos por ambos canales WSS se muestran una vez únicamente si incluyen marca de tiempo; eventos nuevos y sin tiempo no se ocultan. No se añadió espera al STOP por soltar, perder datos, fallar o pulsar emergencia. No se modificó Visión 5.1 ni CONTROL 4.3.
+
+## R2.1 · Calibración persistente y mecanismos táctiles
+
+42 pruebas PASS. La integración de UI verifica calibrar con muestras válidas; conservar referencia tras orientación null, volver de horizontal y cambiar sensibilidad; recuperar posición neutral sin recalibrar; bloqueo de habilitación mientras no hay datos; catálogo con horquilla presente que renderiza únicamente Claxon corto y VELOCIDAD. Se utilizan credenciales/respuestas sintéticas; no se reserva ni envían movimientos en esas pruebas. Validación del comportamiento en el teléfono y la sesión del usuario pendiente.

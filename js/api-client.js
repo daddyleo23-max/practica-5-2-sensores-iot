@@ -1,4 +1,4 @@
-import {config} from './config.js?v=restore-r2-back';
+import {config} from './config.js?v=restore-r2-stable';
 export class API{
  constructor(onHTTP=()=>{}){this.token='';this.unit=null;this.commands=[];this.onHTTP=onHTTP;}
  async request(path,{method='GET',body,auth=true}={}){

@@ -1,4 +1,4 @@
-import {config} from './config.js?v=restore-r2-back';
+import {config} from './config.js?v=restore-r2-stable';
 export class Channel{
  constructor({onEvent=()=>{},onFault=()=>{},onStatus=()=>{}}={}){Object.assign(this,{onEvent,onFault,onStatus});this.generation=0;this.socket=null;this.ready=false;this.timer=null;}
  open(path,token,unit,{control=false}={}){

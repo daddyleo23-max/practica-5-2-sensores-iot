@@ -14,7 +14,7 @@ Sin compilación. `npm start` sirve en http://127.0.0.1:8082 para escritorio. Pa
 1. Abrir el sitio directamente en Chrome (no en el navegador incrustado de la app Google). Brave queda pendiente de comparación.
 2. Pulsar **Activar sensores**; aceptar permiso si aparece. Comprobar alpha/beta/gamma y aceleración XYZ. Los valores ausentes se muestran como `—`, nunca se convierten en cero.
 3. Sostener vertical, parte superior hacia arriba, cómodo y quieto. Pulsar **Calibrar neutral** y esperar 20 muestras estables (variación máxima 3°).
-4. Probar sentidos en LOCAL. Invertir avance o giro si el teléfono real lo requiere y recalibrar.
+4. Probar sentidos en LOCAL. Invertir avance o giro si el teléfono real lo requiere; volver a neutral y habilitar de nuevo.
 5. Inclinar hacia delante/atrás o lateralmente por separado. Las rotaciones relativas mayores de 15° solicitan detener: **cabina giratoria no aplica al montacargas**.
 6. Sacudir suavemente arriba/abajo sólo si hay aceleración lineal válida. Se reconoce la primera fase y su frenado contrario. Evitar golpes o movimientos amplios; mantener agarre firme.
 
@@ -50,7 +50,7 @@ Separación SRP; motores ampliables OCP; controlador depende de adaptadores inye
 
 ## Geometría y adaptación
 
-`alpha` grados Z, `beta` grados X y `gamma` grados Y. Diferencia circular `((a-b+180) mod 360)-180`. Filtro exponencial circular peso 0.3. Uso vertical obligatorio: una orientación de pantalla distinta de 0° bloquea el control y exige recalibrar. Sin prometer bloqueo del sistema operativo.
+`alpha` grados Z, `beta` grados X y `gamma` grados Y. Diferencia circular `((a-b+180) mod 360)-180`. Filtro exponencial circular peso 0.3. Uso vertical obligatorio: una orientación de pantalla distinta de 0° bloquea el control; volver a vertical conserva la referencia y exige habilitar de nuevo. Sin prometer bloqueo del sistema operativo.
 
 Para aceleración lineal `(x,y,z)`, la componente vertical mundial según rotación Z-X-Y es `-cos(beta)*sin(gamma)*x + sin(beta)*y + cos(beta)*cos(gamma)*z`. Requiere orientación válida y reciente. Se muestra por separado aceleración con gravedad y velocidad angular (°/s). **Si acceleration es null no se estima gravedad sin validación física: sacudidas deshabilitadas.**
 
@@ -91,3 +91,9 @@ León Hernández Iran Pascual · Implementación de soluciones IoT · 2026.
 ## Registro por cambios (R2)
 
 El filtrado temporal sigue exigiendo 250 ms para una dirección nueva. Mantener el mismo gesto no repite la orden. Neutral solicita detener; soltar habilitación y los fallos desarman inmediatamente. Las rutas de parada comparten una solicitud pendiente y recuerdan STOP confirmado hasta el próximo intento de movimiento. Una respuesta tardía de movimiento invalida esa confirmación para reforzar la parada; errores de STOP permiten reintento. El evento idéntico con fecha recibido por monitoreo y control WSS no se duplica en bitácora. Se conservan por separado solicitud, aceptación HTTP y evento WSS; la auditoría del servidor no se modifica.
+
+## R2.1 · Calibración persistente durante pausas
+
+Los botones táctiles muestran únicamente SONIDO (claxon corto) y VELOCIDAD según catálogo. SUBIR_HORQUILLA y BAJAR_HORQUILLA se conservan por sacudidas verticales, sin botones duplicados.
+
+Una lectura null, giro de pantalla, pérdida de foco, pausa, liberación de habilitación o cambio de sensibilidad/sentido **no borra la referencia neutral**. Sí detiene/desarma cuando corresponde. Al recuperar datos recientes y volver a vertical, soltar, regresar a la postura guardada y mantener de nuevo el botón. No se reanuda automáticamente. Sólo iniciar/desactivar sensores, cambiar de simulación o pulsar explícitamente Calibrar reinicia la referencia. El indicador de calibración es independiente del estado de envío. No se cambió el mapa de gestos ni los umbrales de la versión restaurada.
