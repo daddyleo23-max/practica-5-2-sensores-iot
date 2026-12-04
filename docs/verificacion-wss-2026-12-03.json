@@ -1,0 +1,81 @@
+{
+  "fuente": "Registro proporcionado por el usuario; monitor de consola independiente de la página",
+  "fecha_local": "2026-12-03",
+  "unidad": 25,
+  "canal_autorizado_observado": true,
+  "funciones_observadas": [
+    {
+      "comando": "ADELANTE",
+      "id_comando": 48,
+      "codigo": 1,
+      "unidad": 25,
+      "timestamp": "2026-12-04T04:07:00.655925+00:00",
+      "detener_posterior": "2026-12-04T04:07:03.054799+00:00"
+    },
+    {
+      "comando": "ATRAS",
+      "id_comando": 49,
+      "codigo": 2,
+      "unidad": 25,
+      "timestamp": "2026-12-04T04:07:22.940192+00:00",
+      "detener_posterior": "2026-12-04T04:07:23.394543+00:00"
+    },
+    {
+      "comando": "GIRAR_IZQUIERDA",
+      "id_comando": 50,
+      "codigo": 3,
+      "unidad": 25,
+      "timestamp": "2026-12-04T04:07:13.606860+00:00",
+      "detener_posterior": "2026-12-04T04:07:14.257911+00:00"
+    },
+    {
+      "comando": "GIRAR_DERECHA",
+      "id_comando": 51,
+      "codigo": 4,
+      "unidad": 25,
+      "timestamp": "2026-12-04T04:07:18.456276+00:00",
+      "detener_posterior": "2026-12-04T04:07:19.137778+00:00"
+    },
+    {
+      "comando": "SUBIR_HORQUILLA",
+      "id_comando": 52,
+      "codigo": 5,
+      "unidad": 25,
+      "timestamp": "2026-12-04T04:07:33.612125+00:00",
+      "detener_posterior": "2026-12-04T04:07:34.734402+00:00"
+    },
+    {
+      "comando": "BAJAR_HORQUILLA",
+      "id_comando": 53,
+      "codigo": 6,
+      "unidad": 25,
+      "timestamp": "2026-12-04T04:07:39.908865+00:00",
+      "detener_posterior": "2026-12-04T04:07:40.971290+00:00"
+    },
+    {
+      "comando": "SONIDO",
+      "id_comando": 54,
+      "codigo": 8,
+      "unidad": 25,
+      "timestamp": "2026-12-04T04:07:49.252185+00:00",
+      "detener_posterior": "2026-12-04T04:07:50.607118+00:00"
+    },
+    {
+      "comando": "VELOCIDAD",
+      "id_comando": 55,
+      "codigo": 9,
+      "unidad": 25,
+      "timestamp": "2026-12-04T04:07:56.925342+00:00",
+      "detener_posterior": "2026-12-04T04:07:58.252230+00:00"
+    }
+  ],
+  "eventos_movimiento_totales": 22,
+  "eventos_detener": 13,
+  "limites": [
+    "Los eventos confirman procesamiento y difusión, no ejecución física.",
+    "Este registro no contiene las respuestas HTTP individuales.",
+    "No demuestra aún las pruebas de pérdida de red, WSS, sensores ni permisos denegados.",
+    "Se observaron DETENER adicionales con timestamps diferentes; no se atribuye su origen sin trazas de la aplicación."
+  ],
+  "incidencia_inicial": "Primer intento: HTTP 422 y error de importación de excepciones del monitor; segundo intento autenticado y funcional."
+}

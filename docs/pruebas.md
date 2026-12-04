@@ -39,3 +39,11 @@ Abrir aplicación y un cliente externo independiente. Autenticar cada sesión, s
 42 pruebas PASS. La integración de UI verifica calibrar con muestras válidas; conservar referencia tras orientación null, volver de horizontal y cambiar sensibilidad; recuperar posición neutral sin recalibrar; bloqueo de habilitación mientras no hay datos; catálogo con horquilla presente que renderiza únicamente Claxon corto y VELOCIDAD. Se utilizan credenciales/respuestas sintéticas; no se reserva ni envían movimientos en esas pruebas. Validación del comportamiento en el teléfono y la sesión del usuario pendiente.
 
 43 pruebas PASS tras añadir el caso de cambio de rumbo: alpha 20/60/180/359° conserva neutral y permite avance con la misma referencia del montacargas sin cabina giratoria. No cambia la asignación de comandos de conducción ni de horquilla.
+
+## Verificación remota aportada por el usuario — 3 de diciembre de 2026
+
+El usuario confirmó reconocimiento y envío de funciones en el S21 FE, con ligera dificultad para encontrar la postura de retroceso. El registro del monitor externo autentica la unidad 25 y muestra ADELANTE, ATRAS, ambos giros, SUBIR_HORQUILLA, BAJAR_HORQUILLA, SONIDO y VELOCIDAD, todos con DETENER posterior. Resumen sin credenciales en `verificacion-wss-2026-12-03.json`. Los timestamps del servidor están en UTC; el monitor imprime hora local UTC−06:00. No hay evidencia de ejecución física ni respuestas HTTP individuales en ese archivo. Se observaron algunas paradas adicionales con marcas distintas; no se ocultan ni se atribuye su origen sin trazas.
+
+Primer intento: HTTP 422 y fallo secundario al referenciar `websockets.exceptions`; segundo intento funcional. Se añadió monitor propio en tools con importación explícita de WebSocketException y error 422 controlado (probado mediante respuesta sintética, sin red). La aplicación 5.1 no fue modificada.
+
+Pendiente de comprobación explícita: desarme al soltar/ocultar, fallos de WSS/HTTP/red y recuperación manual, pérdida de sensores y permisos denegados. Las pruebas unitarias no sustituyen estas comprobaciones con el teléfono.

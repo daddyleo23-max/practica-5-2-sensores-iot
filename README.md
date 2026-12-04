@@ -99,3 +99,9 @@ Los botones táctiles muestran únicamente SONIDO (claxon corto) y VELOCIDAD seg
 Una lectura null, giro de pantalla, pérdida de foco, pausa, liberación de habilitación o cambio de sensibilidad/sentido **no borra la referencia neutral**. Sí detiene/desarma cuando corresponde. Al recuperar datos recientes y volver a vertical, soltar, regresar a la postura guardada y mantener de nuevo el botón. No se reanuda automáticamente. Sólo iniciar/desactivar sensores, cambiar de simulación o pulsar explícitamente Calibrar reinicia la referencia. El indicador de calibración es independiente del estado de envío. No se cambió el mapa de gestos ni los umbrales de la versión restaurada.
 
 En R2.1 alpha queda informativo para este vehículo sin cabina giratoria; cambiar sólo el rumbo conserva neutral y permite conducir con la referencia existente. Se mantienen STOP ante conflicto simultáneo de los ejes de conducción, datos inválidos y pérdida de conexión.
+
+## Monitor de consola propio de 5.2
+
+Desde esta carpeta: `python3 tools/escuchar_eventos.py --unidad 25` (requiere el paquete Python `websockets`). Pide contraseña oculta y obtiene su propio token. Sólo monitorea, no reserva ni envía movimientos; al salir intenta cerrar su propia sesión. No usar la versión antigua de tools de 5.1 para esta práctica: esta copia corrige el manejo de excepciones de la biblioteca instalada. Para cumplir la comprobación externa indicada en el documento, Postman/extensión siguen siendo opciones válidas con autenticación JSON inicial.
+
+El registro aportado por el usuario el 3 de diciembre confirma las ocho funciones y sus eventos DETENER en la unidad de software 25; ver docs. Las pruebas de desconexión y recuperación aún requieren comprobación explícita.
