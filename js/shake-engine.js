@@ -1,4 +1,4 @@
-import {config} from './config.js?v=restore-r2-stable';
+import {config} from './config.js?v=calibration-r21';
 export const initialShake=()=>({phase:null,blockedUntil:0,lastTime:null});
 export function detectShake(state,{vertical,time},settings={}){
  const c={...config,...settings},next={...state};
