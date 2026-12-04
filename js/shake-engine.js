@@ -1,4 +1,4 @@
-import {config} from './config.js?v=restore-r3';
+import {config} from './config.js?v=restore-r2-back';
 export const initialShake=()=>({phase:null,blockedUntil:0,lastTime:null});
 export function detectShake(state,{vertical,time},settings={}){
  const c={...config,...settings},next={...state};
