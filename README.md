@@ -91,3 +91,13 @@ León Hernández Iran Pascual · Implementación de soluciones IoT · 2026.
 ## Registro por cambios (R2)
 
 El filtrado temporal sigue exigiendo 250 ms para una dirección nueva. Mantener el mismo gesto no repite la orden. Neutral solicita detener; soltar habilitación y los fallos desarman inmediatamente. Las rutas de parada comparten una solicitud pendiente y recuerdan STOP confirmado hasta el próximo intento de movimiento. Una respuesta tardía de movimiento invalida esa confirmación para reforzar la parada; errores de STOP permiten reintento. El evento idéntico con fecha recibido por monitoreo y control WSS no se duplica en bitácora. Se conservan por separado solicitud, aceptación HTTP y evento WSS; la auditoría del servidor no se modifica.
+
+## R3 · Sacudida lateral para horquilla
+
+Modo seleccionado al abrir: **izquierda = SUBIR_HORQUILLA; derecha = BAJAR_HORQUILLA**. El teléfono permanece vertical, pantalla mirando hacia el usuario. Es un desplazamiento corto del teléfono completo, no una inclinación ni una rotación de pantalla. Se exige partir de neutral y reconocer el impulso inicial y frenado. El selector permite recuperar **Práctica: arriba/abajo**; la asignación lateral es una adaptación explícita, no la asignación literal del documento.
+
+`lateral-shake.js` proyecta el eje X sobre el plano horizontal usando la orientación reciente, para separar movimiento lateral de vertical. Inicio: reposo neutral 200 ms, umbral lateral 4.5 m/s² (ajustable 3–8), filtro temporal 15 ms, ventana 100–300 ms, frenado contrario al 40% del umbral confirmado 20 ms, impulso mínimo 0.1 m/s, bloqueo 800 ms y nuevo reposo. Datos interrumpidos más de 150 ms o proyección lateral no fiable bloquean la detección. La proyección exige orientación de antigüedad máxima 120 ms.
+
+Cada sacudida reconocida solicita **un pulso de 500 ms seguido de STOP y desarmado**, no movimiento hasta un supuesto tope. No hay sensor que confirme un tope ni movimiento físico. Para otra orden remota, volver a neutral, soltar y habilitar de nuevo. La conducción conserva inclinación y habilitación mantenida.
+
+Claxon corto y velocidad son botones de toque, visibles también en LOCAL para probar sin cuenta ni AWS. Al seleccionar unidad se reconstruyen a partir del catálogo autorizado; envío remoto sólo con reserva, datos válidos e habilitación. Pulsaciones repetidas durante un pulso no lo prolongan. Los controles de consola y la eliminación de paradas duplicadas de R2 se conservan. Versionado R3 para evitar mezcla con caché de versiones anteriores.

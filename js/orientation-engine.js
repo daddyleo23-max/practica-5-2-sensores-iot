@@ -1,4 +1,4 @@
-import {config} from './config.js?v=restore-r2';
+import {config} from './config.js?v=restore-r3';
 export const circular=x=>((x+180)%360+360)%360-180;
 export const validOrientation=s=>Boolean(s&&['alpha','beta','gamma','time'].every(k=>typeof s[k]==='number'&&Number.isFinite(s[k]))&&Math.abs(s.beta)<=180&&Math.abs(s.gamma)<=90&&s.alpha>=0&&s.alpha<=360);
 export function relative(sample,neutral){return {alpha:circular(sample.alpha-neutral.alpha),beta:circular(sample.beta-neutral.beta),gamma:circular(sample.gamma-neutral.gamma)};}
