@@ -16,7 +16,7 @@ export function interpret(sample,neutral,{now=sample?.time,screenAngle=0,previou
  if(!neutral)return {kind:'invalid',command:'DETENER',label:'Falta calibrar'};
  const d=relative(sample,neutral),b=d.beta*(invertForward?-1:1),g=d.gamma*(invertTurn?-1:1);
  const betaLimit=['ADELANTE','ATRAS'].includes(previous)?c.tiltExit:c.tiltEnter,gammaLimit=['GIRAR_IZQUIERDA','GIRAR_DERECHA'].includes(previous)?c.tiltExit:c.tiltEnter;
- if(Math.abs(d.alpha)>c.yawEnter)return {kind:'conflict',command:'DETENER',label:'Rotación de cabina: no aplica al montacargas',delta:d};
+ // Alpha es informativo: el montacargas no tiene un comando de cabina giratoria.
  if(Math.abs(b)>betaLimit&&Math.abs(g)>gammaLimit)return {kind:'conflict',command:'DETENER',label:'Inclina en un solo eje',delta:d};
  const command=Math.abs(b)>betaLimit?(b<0?'ADELANTE':'ATRAS'):Math.abs(g)>gammaLimit?(g<0?'GIRAR_IZQUIERDA':'GIRAR_DERECHA'):'DETENER';
  return {kind:command==='DETENER'?'neutral':'command',command,label:command==='DETENER'?'Posición neutral':command.replaceAll('_',' '),delta:d};

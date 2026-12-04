@@ -15,7 +15,7 @@ Sin compilación. `npm start` sirve en http://127.0.0.1:8082 para escritorio. Pa
 2. Pulsar **Activar sensores**; aceptar permiso si aparece. Comprobar alpha/beta/gamma y aceleración XYZ. Los valores ausentes se muestran como `—`, nunca se convierten en cero.
 3. Sostener vertical, parte superior hacia arriba, cómodo y quieto. Pulsar **Calibrar neutral** y esperar 20 muestras estables (variación máxima 3°).
 4. Probar sentidos en LOCAL. Invertir avance o giro si el teléfono real lo requiere; volver a neutral y habilitar de nuevo.
-5. Inclinar hacia delante/atrás o lateralmente por separado. Las rotaciones relativas mayores de 15° solicitan detener: **cabina giratoria no aplica al montacargas**.
+5. Inclinar hacia delante/atrás o lateralmente por separado. Alpha se muestra como lectura informativa: **cabina giratoria no aplica al montacargas** y cambiar el rumbo no exige recalibrar.
 6. Sacudir suavemente arriba/abajo sólo si hay aceleración lineal válida. Se reconoce la primera fase y su frenado contrario. Evitar golpes o movimientos amplios; mantener agarre firme.
 
 La detección real, los signos, la sensibilidad y la compatibilidad del teléfono están **pendientes de prueba del usuario**. La simulación de escritorio no demuestra disponibilidad de sensores y bloquea todo envío de movimientos a AWS.
@@ -58,7 +58,7 @@ Para aceleración lineal `(x,y,z)`, la componente vertical mundial según rotaci
 |---|---|---|
 | Beta relativo negativo / positivo | ADELANTE / ATRAS | Entrada 10°, salida 7°, estabilidad 250 ms |
 | Gamma negativo / positivo | GIRAR_IZQUIERDA / GIRAR_DERECHA | Igual; signos invertibles |
-| Alpha relativo | No aplica: sin cabina giratoria | >15°: conflicto y STOP |
+| Alpha relativo | No aplica: sin cabina giratoria | Informativo; no bloquea conducción por cambiar rumbo |
 | Aceleración vertical inicial positiva/negativa + frenado | SUBIR_HORQUILLA / BAJAR_HORQUILLA | 5 m/s²; 100–300 ms; bloqueo 800 ms |
 | Botones táctiles | SONIDO (claxon), VELOCIDAD, horquilla | Pulso simulado 500 ms y desarmado |
 | Neutral | DETENER | Conserva habilitación si el botón sigue pulsado |
@@ -97,3 +97,5 @@ El filtrado temporal sigue exigiendo 250 ms para una dirección nueva. Mantener 
 Los botones táctiles muestran únicamente SONIDO (claxon corto) y VELOCIDAD según catálogo. SUBIR_HORQUILLA y BAJAR_HORQUILLA se conservan por sacudidas verticales, sin botones duplicados.
 
 Una lectura null, giro de pantalla, pérdida de foco, pausa, liberación de habilitación o cambio de sensibilidad/sentido **no borra la referencia neutral**. Sí detiene/desarma cuando corresponde. Al recuperar datos recientes y volver a vertical, soltar, regresar a la postura guardada y mantener de nuevo el botón. No se reanuda automáticamente. Sólo iniciar/desactivar sensores, cambiar de simulación o pulsar explícitamente Calibrar reinicia la referencia. El indicador de calibración es independiente del estado de envío. No se cambió el mapa de gestos ni los umbrales de la versión restaurada.
+
+En R2.1 alpha queda informativo para este vehículo sin cabina giratoria; cambiar sólo el rumbo conserva neutral y permite conducir con la referencia existente. Se mantienen STOP ante conflicto simultáneo de los ejes de conducción, datos inválidos y pérdida de conexión.

@@ -37,3 +37,5 @@ Abrir aplicación y un cliente externo independiente. Autenticar cada sesión, s
 ## R2.1 · Calibración persistente y mecanismos táctiles
 
 42 pruebas PASS. La integración de UI verifica calibrar con muestras válidas; conservar referencia tras orientación null, volver de horizontal y cambiar sensibilidad; recuperar posición neutral sin recalibrar; bloqueo de habilitación mientras no hay datos; catálogo con horquilla presente que renderiza únicamente Claxon corto y VELOCIDAD. Se utilizan credenciales/respuestas sintéticas; no se reserva ni envían movimientos en esas pruebas. Validación del comportamiento en el teléfono y la sesión del usuario pendiente.
+
+43 pruebas PASS tras añadir el caso de cambio de rumbo: alpha 20/60/180/359° conserva neutral y permite avance con la misma referencia del montacargas sin cabina giratoria. No cambia la asignación de comandos de conducción ni de horquilla.
